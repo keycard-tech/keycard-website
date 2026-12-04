@@ -169,6 +169,7 @@ const Content = () => {
       setSubmitError(
         error instanceof Error ? error.message : 'Unable to open checkout',
       )
+    } finally {
       setIsSubmitting(false)
     }
   }
