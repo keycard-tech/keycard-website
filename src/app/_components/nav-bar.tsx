@@ -1,6 +1,7 @@
 'use client'
 
 import { getShopifyUrl, KEYCARD_TECH_URL } from '~/config/routes'
+import { StoreLink } from '~components/store-link'
 import { cva } from 'cva'
 import {
   motion,
@@ -135,6 +136,7 @@ const NavBar = () => {
         ))}
 
         <LanguageSelector />
+        <StoreLink />
       </div>
     </motion.nav>
   )
