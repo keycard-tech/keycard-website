@@ -135,8 +135,8 @@ const NavBar = () => {
           </div>
         ))}
 
-        <LanguageSelector />
         <StoreLink />
+        <LanguageSelector />
       </div>
     </motion.nav>
   )
