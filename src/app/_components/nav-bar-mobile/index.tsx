@@ -1,7 +1,6 @@
 'use client'
 
 import { getRoutes, KEYCARD_TECH_URL, type Routes } from '~/config/routes'
-import { CartBadge } from '~components/cart/cart-badge'
 import { cx } from 'cva'
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { useLocale, useTranslations } from 'next-intl'
@@ -110,7 +109,6 @@ const NavBarMobile = () => {
           <Logo className="h-10" />
         </Link>
         <div className="flex items-center gap-4">
-          <CartBadge />
           <AnimatePresence>
             {!isOpen && <motion.div key="button-keycard" />}
           </AnimatePresence>

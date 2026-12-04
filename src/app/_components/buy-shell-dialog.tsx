@@ -17,7 +17,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useLocale } from 'next-intl'
 import { useState } from 'react'
 import { KEYCARD_PRODUCTS, KEYCARD_SHELL } from '../_constants/shopify/products'
-import { useCart } from '../_providers/cart-provider'
+import { getCartPermalink } from '../_utils/cart-permalink'
 import { formatPrice } from '../_utils/format-price'
 import { Button } from './button'
 import * as Dialog from './dialog'
@@ -114,7 +114,7 @@ const BuyShellDialog = (props: Props) => {
         className="fixed left-1/2 top-1/2 z-50 max-h-screen w-screen max-w-[1136px] -translate-x-1/2 -translate-y-1/2 overflow-auto focus:outline-none data-[state=open]:animate-contentShow lg:w-[90vw] lg:overflow-hidden"
       >
         <Dialog.Description className="sr-only">Buy Shell</Dialog.Description>
-        <Content onClose={() => setOpen(false)} />
+        <Content />
       </Dialog.Content>
     </Dialog.Root>
   )
@@ -122,8 +122,7 @@ const BuyShellDialog = (props: Props) => {
 
 export { BuyShellDialog }
 
-const Content = ({ onClose }: { onClose?: () => void }) => {
-  const { addItem, cart } = useCart()
+const Content = () => {
   const locale = useLocale()
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -137,16 +136,11 @@ const Content = ({ onClose }: { onClose?: () => void }) => {
   const showSavings =
     cardCount > 0 && bundlePlan.regularPrice > bundlePlan.totalPrice
 
-  const handleAddToCart = async () => {
+  const handleAddToCart = () => {
     setSubmitError(null)
     setIsSubmitting(true)
 
     try {
-      const readerMerchandiseId = `gid://shopify/ProductVariant/${KEYCARD_PRODUCTS.READER.variantId}`
-      const cartHasReader =
-        cart?.lines?.some(
-          line => line.merchandise.id === readerMerchandiseId,
-        ) ?? false
       const lines: Array<{ variantId: string; quantity: number }> = [
         { variantId: KEYCARD_SHELL.variantId, quantity: 1 },
       ]
@@ -161,23 +155,18 @@ const Content = ({ onClose }: { onClose?: () => void }) => {
         }
       }
 
-      if (cardCount > 0 && !cartHasReader) {
+      if (cardCount > 0) {
         lines.push({
           variantId: KEYCARD_PRODUCTS.READER.variantId,
           quantity: 1,
         })
       }
 
-      for (const line of lines) {
-        const merchandiseId = `gid://shopify/ProductVariant/${line.variantId}`
-        await addItem(merchandiseId, line.quantity)
-      }
-      onClose?.()
+      window.location.assign(getCartPermalink(locale, lines))
     } catch (error) {
       setSubmitError(
-        error instanceof Error ? error.message : 'Unable to update cart',
+        error instanceof Error ? error.message : 'Unable to open checkout',
       )
-    } finally {
       setIsSubmitting(false)
     }
   }

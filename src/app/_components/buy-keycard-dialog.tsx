@@ -24,7 +24,7 @@ import { useMemo, useState } from 'react'
 import { useController, useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { KEYCARD_PRODUCTS, KEYCARD_SHELL } from '../_constants/shopify/products'
-import { useCart } from '../_providers/cart-provider'
+import { getCartPermalink } from '../_utils/cart-permalink'
 import { formatPrice } from '../_utils/format-price'
 import { Button } from './button'
 import * as Dialog from './dialog'
@@ -72,7 +72,7 @@ const BuyKeycardDialog = (props: Props) => {
         className="fixed left-1/2 top-1/2 z-50 max-h-screen w-screen max-w-[1136px] -translate-x-1/2 -translate-y-1/2 overflow-auto focus:outline-none data-[state=open]:animate-contentShow lg:w-[90vw] lg:overflow-hidden"
       >
         <Dialog.Description className="sr-only">Buy Keycard</Dialog.Description>
-        <ShopifyForm onClose={() => setOpen(false)} />
+        <ShopifyForm />
       </Dialog.Content>
     </Dialog.Root>
   )
@@ -80,7 +80,7 @@ const BuyKeycardDialog = (props: Props) => {
 
 export { BuyKeycardDialog }
 
-const ShopifyForm = ({ onClose }: { onClose?: () => void }) => {
+const ShopifyForm = () => {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -92,7 +92,6 @@ const ShopifyForm = ({ onClose }: { onClose?: () => void }) => {
   const { formState } = form
   const { isSubmitting } = formState
 
-  const { addItem } = useCart()
   const locale = useLocale()
   const [submitError, setSubmitError] = useState<string | null>(null)
 
@@ -198,18 +197,7 @@ const ShopifyForm = ({ onClose }: { onClose?: () => void }) => {
       })
     }
 
-    try {
-      for (const line of lines) {
-        const merchandiseId = `gid://shopify/ProductVariant/${line.variantId}`
-        await addItem(merchandiseId, line.quantity)
-      }
-
-      onClose?.()
-    } catch (error) {
-      setSubmitError(
-        error instanceof Error ? error.message : 'Unable to update cart',
-      )
-    }
+    window.location.assign(getCartPermalink(locale, lines))
   }
 
   return (

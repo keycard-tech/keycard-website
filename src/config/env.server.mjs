@@ -17,14 +17,11 @@ export const envSchema = z.object({
     ])
     .optional(),
   SHOPIFY_STORE_DOMAIN: z.string(),
-  SHOPIFY_STOREFRONT_API_PUBLIC_ACCESS_TOKEN: z.string(),
   SHOPIFY_ADMIN_API_PRIVATE_ACCESS_TOKEN: z.string(),
   GOOGLE_SPREADSHEET_ID: z.string(),
   GOOGLE_SHEET_ID: z.string(),
   GOOGLE_CLIENT_EMAIL: z.string(),
   GOOGLE_SERVICE_PRIVATE_KEY: z.string(),
-  SHOPIFY_STOREFRONT_API_VERSION: z.string(),
-  CART_COOKIE_NAME: z.string(),
 })
 
 const result = envSchema.safeParse(process.env)
