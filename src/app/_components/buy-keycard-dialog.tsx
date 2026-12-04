@@ -24,6 +24,7 @@ import { useMemo, useState } from 'react'
 import { useController, useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { KEYCARD_PRODUCTS, KEYCARD_SHELL } from '../_constants/shopify/products'
+import { useShopifyUTMParamsContext } from '../_providers/shopify-utm-params-provider'
 import { getCartPermalink } from '../_utils/cart-permalink'
 import { formatPrice } from '../_utils/format-price'
 import { Button } from './button'
@@ -93,6 +94,7 @@ const ShopifyForm = () => {
   const { isSubmitting } = formState
 
   const locale = useLocale()
+  const utmParams = useShopifyUTMParamsContext()
   const [submitError, setSubmitError] = useState<string | null>(null)
 
   const [bundleQuantities, setBundleQuantities] = useState<
@@ -197,7 +199,7 @@ const ShopifyForm = () => {
       })
     }
 
-    window.location.assign(getCartPermalink(locale, lines))
+    window.location.assign(getCartPermalink(locale, lines, utmParams))
   }
 
   return (

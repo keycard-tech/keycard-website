@@ -17,6 +17,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useLocale } from 'next-intl'
 import { useState } from 'react'
 import { KEYCARD_PRODUCTS, KEYCARD_SHELL } from '../_constants/shopify/products'
+import { useShopifyUTMParamsContext } from '../_providers/shopify-utm-params-provider'
 import { getCartPermalink } from '../_utils/cart-permalink'
 import { formatPrice } from '../_utils/format-price'
 import { Button } from './button'
@@ -124,6 +125,7 @@ export { BuyShellDialog }
 
 const Content = () => {
   const locale = useLocale()
+  const utmParams = useShopifyUTMParamsContext()
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [cardCount, setCardCount] = useState(0)
@@ -162,7 +164,7 @@ const Content = () => {
         })
       }
 
-      window.location.assign(getCartPermalink(locale, lines))
+      window.location.assign(getCartPermalink(locale, lines, utmParams))
     } catch (error) {
       setSubmitError(
         error instanceof Error ? error.message : 'Unable to open checkout',
