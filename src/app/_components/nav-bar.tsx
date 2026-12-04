@@ -1,7 +1,6 @@
 'use client'
 
 import { getShopifyUrl, KEYCARD_TECH_URL } from '~/config/routes'
-import { CartBadge } from '~components/cart/cart-badge'
 import { cva } from 'cva'
 import {
   motion,
@@ -136,7 +135,6 @@ const NavBar = () => {
         ))}
 
         <LanguageSelector />
-        <CartBadge />
       </div>
     </motion.nav>
   )
