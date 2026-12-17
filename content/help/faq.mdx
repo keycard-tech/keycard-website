@@ -27,9 +27,11 @@ You can also share one Keycard Shell device with your friends and family to use 
 
 Keycard and Keycard Shell supports Ethereum, all EVM based blockchains and Bitcoin. We are working on support of more blockchain actively. 
 
-- **Is there a bitcoin-only mode?**
+- **Is there a Bitcoin-only version?**
 
-There is no separate bitcoin-only firmware. You can use Keycard Shell with Bitcoin-only wallets (PSBT over QR/UR or USB) and simply avoid Ethereum features. Advanced builders can compile a custom firmware or database that omits ETH data. See [Integrate a Wallet with Keycard Shell](/developers/shell-wallet-integration) for details.
+Yes. Since firmware v1.5.3, Keycard Shell has two firmware variants: **Omni** (Bitcoin and Ethereum, the default) and **Bitcoin-only**. The Bitcoin-only firmware is built without the Ethereum code, so it cannot sign Ethereum transactions or messages. Its Bitcoin features are the same as in Omni, and it works with the same Bitcoin wallets.
+
+You choose the variant when you [update your Keycard Shell](./update-keycard-shell-online), and you can switch between the two at each update. The Bitcoin-only firmware version ends in `-btc` (for example `1.5.3-btc`).
 
 - **How many wallets can I use on one Keycard?**
 
