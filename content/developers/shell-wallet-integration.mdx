@@ -46,7 +46,7 @@ Shell decodes what it signs: contract calls, ERC-20 transfers and EIP-712 messag
 
 ## Bitcoin-only wallets
 
-There is no separate "bitcoin-only" firmware, and none is needed: Bitcoin wallets integrate through standard PSBT flows (QR/UR or USB) and simply never touch the Ethereum features.
+Bitcoin wallets integrate through standard PSBT flows (QR/UR or USB). The same integration works on both firmware variants: **Omni** (Bitcoin and Ethereum, the default) and **Bitcoin-only**. The Bitcoin-only firmware is built without the Ethereum code, so the Ethereum commands (sign transaction, sign message, EIP-712) are not available on it. Users choose the variant on the [update page ↗](https://shell.keycard.tech/update).
 
 ## Test and list your integration
 
