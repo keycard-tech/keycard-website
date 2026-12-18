@@ -19,6 +19,10 @@ If you have a blank JavaCard 3.0.5+ card (readily available for purchase on the 
   identity](/developers/apdu/overview#card-identity) explains how the
   certificate works. Wallets will also warn that the card is not from a CA they
   trust; for a card you built yourself you can safely pin its identity instead.
+  Applets 3.1 and 3.2 also run without a certificate, but Keycard Shell refuses
+  to pair with such a card and currently shows "Keycard disconnected". Load a
+  certificate with `keycard load-ident --test`, then accept the warning on
+  Shell.
 </Admonition>
 
 ## What you need
